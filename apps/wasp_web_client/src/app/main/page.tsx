@@ -2,6 +2,7 @@
 import { useState, useCallback } from 'react';
 import { ReactFlow, applyNodeChanges, applyEdgeChanges, addEdge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
+import { Header } from "@/components/Header"
  
 const initialNodes = [
   { id: 'n1', position: { x: 0, y: 0 }, data: { label: 'Node 1' } },
@@ -27,6 +28,8 @@ export default function App() {
   );
  
   return (
+    <>
+    <Header />
     <div style={{ width: '100vw', height: '100vh' }}>
       <ReactFlow
         nodes={nodes}
@@ -37,5 +40,6 @@ export default function App() {
         fitView
       />
     </div>
+    </>
   );
 }
