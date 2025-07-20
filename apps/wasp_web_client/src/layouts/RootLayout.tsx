@@ -1,4 +1,5 @@
 import styles from './styles.module.css'
+import "../styles/globals.css"
 
 export default function RootLayout({
   children,
@@ -7,7 +8,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body>
+      <body className={styles.body}>
         {children}
       </body>
     </html>
