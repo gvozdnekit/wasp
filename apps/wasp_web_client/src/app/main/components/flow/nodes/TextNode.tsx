@@ -2,6 +2,7 @@ import React, { memo } from 'react';
 import { Handle, Position } from '@xyflow/react';
 
 export default memo(({ data, isConnectable }) => {
+  console.log(data)
   return (
     <>
       <Handle

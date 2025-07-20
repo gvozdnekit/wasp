@@ -1,0 +1,36 @@
+import { createServer, Server as HttpServer, IncomingMessage, ServerResponse } from 'http';
+import { parse, UrlWithParsedQuery } from 'url';
+import next from 'next';
+import { Server as SocketIOServer, Socket } from 'socket.io';
+
+const dev: boolean = process.env.NODE_ENV !== 'production';
+const app = next({ dev });
+const handle = app.getRequestHandler();
+
+
+app.prepare().then(() => {
+  const server: HttpServer = createServer((req: IncomingMessage, res: ServerResponse) => {
+    const parsedUrl: UrlWithParsedQuery = parse(req.url!, true);
+    handle(req, res, parsedUrl);
+  });
+
+  const io: SocketIOServer = new SocketIOServer(server);
+
+  io.on('connection', (socket: Socket) => {
+    console.log('A client connected');
+
+    socket.on('chat message', (msg) => {
+      console.log('Message received:', msg);
+      io.emit('chat message', msg); // Broadcast the message to all connected clients
+    });
+
+    socket.on('disconnect', () => {
+      console.log('A client disconnected');
+    });
+  });
+
+  server.listen(3000, (err?: Error) => {
+    if (err) throw err;
+    console.log('> Ready on http://localhost:3000');
+  });
+});
