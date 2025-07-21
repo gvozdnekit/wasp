@@ -4,6 +4,7 @@ import next from 'next';
 import { Server as SocketIOServer, Socket } from 'socket.io';
 
 const dev: boolean = process.env.NODE_ENV !== 'production';
+const port: number  = Number(process.env.PORT) || 3000
 const app = next({ dev });
 const handle = app.getRequestHandler();
 
@@ -29,8 +30,8 @@ app.prepare().then(() => {
     });
   });
 
-  server.listen(3000, (err?: Error) => {
+  server.listen(port, (err?: Error) => {
     if (err) throw err;
-    console.log('> Ready on http://localhost:3000');
+    console.log(`> Ready on http://localhost:${port}`);
   });
 });
