@@ -38,7 +38,8 @@ export const useSocket = () => {
       setIsConnected(false);
     });
 
-    socketIo.on('chat message', (msg: string) => {
+    socketIo.on('every_time_message', (msg: string) => {
+      console.log(msg)
       setMessages((prevMessages) => [...prevMessages, msg]);
     });
 

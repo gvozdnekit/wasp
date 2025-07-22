@@ -2,6 +2,8 @@ import { createServer, Server as HttpServer, IncomingMessage, ServerResponse } f
 import { parse, UrlWithParsedQuery } from 'url';
 import next from 'next';
 import { Server as SocketIOServer, Socket } from 'socket.io';
+import { consumerConnection } from '@/server/kafka/test';
+
 
 const dev: boolean = process.env.NODE_ENV !== 'production';
 const port: number  = Number(process.env.PORT) || 3000
@@ -20,11 +22,19 @@ app.prepare().then(() => {
   io.on('connection', (socket: Socket) => {
     console.log('A client connected');
 
-    socket.on('chat message', (msg) => {
-      console.log('Message received:', msg);
-      io.emit('chat message', msg); // Broadcast the message to all connected clients
-    });
+    const cb = (msg: string) => {
+      io.emit("every_time_message", msg)
+    }
 
+    // socket.on('chat message', (msg) => {
+    //   console.log('Message received:', msg);
+    //   io.emit('chat message', msg); // Broadcast the message to all connected clients
+    //   // io.emit("every_time_message", `message on time ${new Date()}`)
+      
+    // });
+
+    consumerConnection(cb)
+    
     socket.on('disconnect', () => {
       console.log('A client disconnected');
     });
