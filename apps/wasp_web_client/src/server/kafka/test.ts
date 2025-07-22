@@ -6,7 +6,7 @@ export const consumerConnection = async (cb: (msg: string) => void) => {
         clientId: 'my-app',
         brokers: ['localhost:29092'],
     })
-    
+
     const consumer = kafka.consumer({ groupId: 'test-group' })
 
     await consumer.connect()
@@ -17,6 +17,8 @@ export const consumerConnection = async (cb: (msg: string) => void) => {
             console.warn("123123123123123213123132")
             console.log({
                 value: message.value.toString(),
+                topic: topic,
+                partition: partition,
             })
             cb(message.value)
         },
