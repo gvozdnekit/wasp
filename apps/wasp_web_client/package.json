@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "node": "tsx server.ts",
+    "dev": "NODE_OPTIONS='--inspect' next dev --turbopack",
+    "node": "NODE_OPTIONS='--inspect' tsx server.ts",
     "build": "next build",
     "start": "NODE_ENV=production next start",
     "lint": "next lint"
@@ -19,6 +19,7 @@
     "next": "15.4.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "sass": "^1.89.2",
     "socket.io": "^4.8.1",
     "socket.io-client": "^4.8.1"
   },

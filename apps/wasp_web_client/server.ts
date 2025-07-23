@@ -2,7 +2,7 @@ import { createServer, Server as HttpServer, IncomingMessage, ServerResponse } f
 import { parse, UrlWithParsedQuery } from 'url';
 import next from 'next';
 import { Server as SocketIOServer, Socket } from 'socket.io';
-import { consumerConnection } from '@/server/kafka/test';
+import { consumerConnection } from '@/server/kafka/consumerConnection';
 
 
 const dev: boolean = process.env.NODE_ENV !== 'production';

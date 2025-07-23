@@ -14,13 +14,12 @@ export const consumerConnection = async (cb: (msg: string) => void) => {
 
     await consumer.run({
         eachMessage: async ({ topic, partition, message }) => {
-            console.warn("123123123123123213123132")
             console.log({
                 value: message.value.toString(),
                 topic: topic,
                 partition: partition,
             })
-            cb(message.value)
+            cb(message.value.toString())
         },
     })
 }

@@ -1,4 +1,5 @@
-import TextNode from "./TextNode"; 
+import TextNode from "./TextNode"
+export * from "./NodeWithToolbar"
 
 export {
     TextNode
